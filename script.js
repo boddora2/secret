@@ -23,9 +23,11 @@ function openCharacter(key) {
   document.getElementById('reader-title').textContent = `${selected.name} 설정서`;
   document.getElementById('reader-subtitle').textContent = selected.description;
   const pdfPath = selected.pdf;
-  pdfViewer.src = `${pdfPath}#toolbar=1&navpanes=0&view=FitH`;
-  for (const id of ['open-pdf','download-pdf','open-pdf-fallback']) {
-    document.getElementById(id).href = pdfPath;
+  pdfViewer.src = `${pdfPath}#toolbar=0&navpanes=0&view=FitH`;
+  // 이전 버전과 새 버전의 index.html 모두에서 오류 없이 동작하도록 처리.
+  for (const id of ['open-pdf', 'download-pdf', 'open-pdf-fallback']) {
+    const link = document.getElementById(id);
+    if (link) link.href = pdfPath;
   }
   showSection(reader);
 }
